@@ -1,0 +1,35 @@
+:root {
+    --bg-primary-colour: rgb(15, 15, 15);
+    --bg-secondry-colour : rgb(173, 173, 173);
+    --bg-third-colour : rgb(32, 32, 73);
+    --bg-danger-colour : rgb(255, 109, 109);
+    --bg-active-colour: rgb(26, 26, 26);
+
+    --text-primary-colour: white;
+    --text-secondry-colour: gray;
+
+
+
+    --padding-xl : 20px;
+    --padding-lg : 10px;
+    --padding-m : 5px;
+
+    --margin-xl : 20px;
+    --margin-lg : 10px;
+    --margin-m  : 5px;
+
+    --font-size-lg : 95px;
+    --font-size-m : 45px;
+    --font-size-sm : 45px;
+
+    --gap-xl : 20px;
+    --gap-lg : 10px;
+    --gap-m : 5px;
+
+    --border-radius-xl : 20px;
+    --border-radius-lg : 10px;
+    --border-radius-m : 5px;
+    --border-radius-sm : 20px;
+
+}
+
