@@ -82,7 +82,66 @@ main section .bottom .placeholder{
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content:center ;
 }
+
+
+.comparisionContainer{
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    --split: 50%;
+}
+
+.comparisionContainer canvas{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: transparent;
+}
+
+#original{
+    z-index: 1;
+}
+
+#image-canvas{
+    z-index: 2;
+    clip-path:  inset(0 0 0 var(--split));
+}
+
+.comparisionLine{
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 3px;
+    background: whitesmoke;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.comparisionhandle{
+    position: absolute;
+    top: 50%;
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: antiquewhite;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: var(--font-size-lg);
+}
+
 
 
 main section .bottom .placeholder i {
@@ -137,6 +196,38 @@ canvas{
 
 .presets{
     display: flex;
-    display: wrap;
+    flex-wrap: wrap;
     gap: var(--gap-lg);
+}
+
+
+#compareRange{
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+}
+
+.before ,
+.after {
+    position: absolute;
+    z-index: 4;
+    top: 12px;
+    background: var(--bg-secondry-colour);
+    padding: var(--padding-xl);
+    color: var(--bg-primary-colour);
+    border-radius: var(--border-radius-lg);
+    font-size: var(--font-size-lg);
+}
+
+.before{
+    left: 20px;
+}
+
+.after{
+    right: 20px;
 }

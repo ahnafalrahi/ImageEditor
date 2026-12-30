@@ -25,10 +25,29 @@
             <div class="bottom">
                 <div class="placeholder">
                     <i class="ri-image-line"></i>
-                    <p>no image choosen</p>
-                    
+                    <p>no image choosen</p>                   
                 </div>
-                <canvas id="image-canvas"></canvas>
+
+                <div class="comparisionContainer">
+                    <canvas id="original"></canvas>
+                    <canvas id="image-canvas"></canvas>
+
+                    <div class="comparisionLine">
+                        <div class="comparisionhandle">
+                            <i class="ri-arrow-left-right-line"></i>
+                        </div>
+                    </div>
+                    
+                    <input type="range"
+                            id="compareRange"
+                            min="0"
+                            max="100"
+                            value="50"
+                    >
+                    <span class="before">Before</span>
+                    <span class="after">After</span>
+                </div>
+                <!-- <canvas id="image-canvas"></canvas> -->
             </div>
         </div>
             <div class="right">
@@ -39,6 +58,7 @@
             </div>
             <h2>presets</h2>
             <div class="preset"></div>
+            </div>
         </section>
     </main>
 

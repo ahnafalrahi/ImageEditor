@@ -58,12 +58,24 @@ let filters = {
 
 
 const imageCanvas = document.querySelector("#image-canvas")
+const originalCanvas = document.querySelector("#original")
+
 const imageInput = document.querySelector("#imageInput")
 const filterscontainer = document.querySelector(".filters")
 const resetbtn = document.querySelector("#resetbtn")
 const presetcontainer = document.querySelector(".preset")
 const downloadbtn = document.querySelector("#downloadbtn")
+
 const canvasCtx = imageCanvas.getContext("2d")
+const originalCtx = originalCanvas.getContext("2d")
+
+const imageplaceholder = document.querySelector(".placeholder");
+
+const comparisionContainer = document.querySelector(".comparisionContainer")
+const compareRange = document.querySelector("#compareRange")
+
+
+
 let file = null
 let image = null
 
@@ -108,24 +120,73 @@ createfilters()
 
 imageInput.addEventListener("change", (e) => {
      file = e.target.files[0]
-    const imageplaceholder = document.querySelector(".placeholder")
-    imageplaceholder.style.display = "none"
-    imageCanvas.style.display = "block"
 
-    const img = new Image()
-    img.src = URL.createObjectURL(file)
+     if (!file) return;
 
+     const img = new Image();
+     const imageURL = URL.createObjectURL(file)
 
-    img.onload = () =>{
+     img.onload = () => {
         image = img
-        imageCanvas.width = img.width
-        imageCanvas.height = img.height
-        canvasCtx.drawImage(img, 0, 0)
-    }
+        imageCanvas.width = img.width;
+        imageCanvas.height = img.height;
 
-})  
+        originalCanvas.width = img.width;
+        originalCanvas.height = img.height;
+
+
+        originalCtx.drawImage(img, 0, 0)
+
+        imageplaceholder.style.display = "none"
+        comparisionContainer.style.display = "block"
+
+        compareRange.value = 50;
+        comparisionContainer.style.setProperty("--split", "50%")
+
+          applyfilters()
+    URL.revokeObjectURL(imageURL);
+     
+
+     };
+
+     img.onerror = () =>{
+        URL.revokeObjectURL(imageURL)
+        console.error("failed to load image")
+     }
+
+     img.src = imageURL
+
+   
+
+
+
+
+    // const imageplaceholder = document.querySelector(".placeholder")
+    // imageplaceholder.style.display = "none"
+    // imageCanvas.style.display = "block"
+
+    // const img = new Image()
+    // img.src = URL.createObjectURL(file)
+
+
+    // img.onload = () =>{
+    //     image = img
+    //     imageCanvas.width = img.width;
+    //     imageCanvas.height = img.height;
+
+    //     originalCanvas.width = img.width;
+    //     originalCanvas.height = img.height;
+
+    //     canvasCtx.drawImage(img, 0, 0)
+        
+    })  
 
 function applyfilters (){
+
+    if(!image)return (0,0, imageCanvas.width, imageCanvas.height)
+
+
+
     canvasCtx.clearRect(0,0,imageCanvas.width , imageCanvas.height)
     canvasCtx.filter = `
      brightness(${filters.brightness.value}${filters.brightness.unit})
@@ -141,7 +202,13 @@ function applyfilters (){
      `
 
     canvasCtx.drawImage(image, 0 ,0)
+    canvasCtx.filter = 'none'
 }
+
+compareRange.addEventListener("input",() =>{
+    comparisionContainer.style.setProperty("--split", `${compareRange.value}%`)
+})
+
 
 resetbtn.addEventListener("click",()=>{
     filters = {
@@ -207,9 +274,11 @@ resetbtn.addEventListener("click",()=>{
 })
 
 downloadbtn.addEventListener("click",()=>{
+    if(!image) return;
+
     const link = document.createElement("a")
     link.download = "image.png"
-    link.href = imageCanvas.toDataURL()
+    link.href = imageCanvas.toDataURL("image/png")
     link.click()
 })
 
