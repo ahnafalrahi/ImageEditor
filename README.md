@@ -24,6 +24,20 @@ Reset : Restore all filters to their default values.
 
 Download : Export your edited image as a PNG file.
 
+How to Use
+
+Click Choose Image to upload an image.
+
+Adjust the filter sliders to customize the appearance.
+
+Try different presets to explore visual styles.
+
+Drag the Before & After slider to compare your changes.
+
+Click Reset to restore the original filter settings.
+
+Click Download to save your edited image.
+
 
 to clone this project
 Clone this repository:
