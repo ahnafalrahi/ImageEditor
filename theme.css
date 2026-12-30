@@ -8,6 +8,10 @@
     --text-primary-colour: white;
     --text-secondry-colour: gray;
 
+    --bg-btn-colour: rgb(61, 157, 236);
+
+    --bg-btn-hover-colour: rgb(23, 85, 244);
+
 
 
     --padding-xl : 20px;

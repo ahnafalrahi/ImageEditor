@@ -28,17 +28,35 @@ main section{
 
 .btn{
     padding: var(--padding-xl);
-    background-color: var(--bg-secondry-colour);
+    background-color: var(--bg-btn-colour);
     border: none;
     outline: none;
+    margin: 10px;
     border-radius: var(--border-radius-lg);
     cursor: pointer;
     color: var(--text-primary-colour);
 }
 
+.btn:hover{
+    background-color: var(--bg-btn-hover-colour);
+    transition: linear 0.08s;
+}
+
+
+#downloadbtn{
+    background-color: rgb(35, 203, 153);
+}
+
+#downloadbtn:hover{
+    background-color: rgb(34, 225, 130);
+    transition: linear 0.08s;
+}
 
 #resetbtn{
     background-color: var(--bg-danger-colour);
+}
+#resetbtn:hover{
+    background-color: rgb(224, 60, 60);
 }
 
 main section .left{
@@ -219,9 +237,9 @@ canvas{
     top: 12px;
     background: var(--bg-secondry-colour);
     padding: var(--padding-xl);
-    color: var(--bg-primary-colour);
+    color: var(--text-primary-colour);
     border-radius: var(--border-radius-lg);
-    font-size: var(--font-size-lg);
+    font-size: 12px;
 }
 
 .before{
