@@ -132,4 +132,11 @@ canvas{
     background: #000;
    width: 100%;
    max-height: 80vh;
+   display: none;
+}
+
+.presets{
+    display: flex;
+    display: wrap;
+    gap: var(--gap-lg);
 }
